@@ -18,6 +18,6 @@
 
 9. ✅ Install dependencies and run smoke tests
 
-10. 🔄 Commit all changes to Git
+10. ✅ Commit all changes to Git
 
 
