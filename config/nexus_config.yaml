@@ -1,8 +1,9 @@
 ai:
-  api_key: "AIzaSyDxzcuwVpOy_2-Ze61AVduJHUVKTJKiaYc"
+  api_key: "${GEMINI_API_KEY:-AIzaSyDxzcuwVpOy_2-Ze61AVduJHUVKTJKiaYc}"
   model: "gemini-2.5-pro"
   base_url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent"
   max_tokens: 600000
   timeout: 800
+  embed_model: "text-embedding-004"
 memory:
   dim: 768
