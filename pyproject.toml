@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "terminal-nexus"
+version = "0.1.0"
+description = "Ultra-advanced terminal AI agent system with Gemini integration"
+authors = [
+  { name = "openhands", email = "openhands@all-hands.dev" }
+]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "requests>=2.31.0",
+  "PyYAML>=6.0.1",
+  "rich>=13.7.1",
+  "prompt_toolkit>=3.0.43",
+  "numpy>=1.26.4",
+  "tenacity>=8.2.3",
+  "cachetools>=5.3.3"
+]
+
+[project.scripts]
+terminal-nexus = "terminal_nexus.nexus:main"
+
+[tool.setuptools]
+packages = ["terminal_nexus", "terminal_nexus.core", "terminal_nexus.ai", "terminal_nexus.terminal", "terminal_nexus.system", "terminal_nexus.modules", "terminal_nexus.modules.code_studio", "terminal_nexus.modules.data_forge", "terminal_nexus.modules.network_suite", "terminal_nexus.modules.security_vault", "terminal_nexus.modules.automation_factory", "terminal_nexus.knowledge", "terminal_nexus.knowledge.expert_systems", "terminal_nexus.adapters", "terminal_nexus.adapters.os_adapters", "terminal_nexus.adapters.cloud_adapters", "terminal_nexus.adapters.tool_adapters", "terminal_nexus.utils", "terminal_nexus.middleware", "terminal_nexus.protocols", "terminal_nexus.extensions"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q"
+pythonpath = ["."]

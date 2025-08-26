@@ -1,0 +1,10 @@
+ai:
+  # Set GEMINI_API_KEY in your environment or override this value securely (do not commit real keys)
+  api_key: "${GEMINI_API_KEY}"
+  model: "gemini-2.5-pro"
+  base_url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent"
+  max_tokens: 8192
+  timeout: 60
+  embed_model: "text-embedding-004"
+memory:
+  dim: 768
