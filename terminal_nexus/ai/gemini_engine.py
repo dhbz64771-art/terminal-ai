@@ -1,4 +1,5 @@
 from __future__ import annotations
+import os
 import requests
 from typing import Any, Dict, Optional
 from cachetools import TTLCache
@@ -7,8 +8,10 @@ from tenacity import retry, stop_after_attempt, wait_exponential
 
 class GeminiEngine:
     def __init__(self, cfg: Dict[str, Any]):
-        # Per user request, honor provided API details
-        self.API_KEY = cfg.get("api_key") or "AIzaSyDxzcuwVpOy_2-Ze61AVduJHUVKTJKiaYc"
+        # API details are loaded from config/env; no hard-coded secrets in code
+        self.API_KEY = cfg.get("api_key") or os.getenv("GEMINI_API_KEY") or ""
+        if not self.API_KEY:
+            raise ValueError("Gemini API key is required. Set ai.api_key in config or GEMINI_API_KEY env var.")
         self.MODEL = cfg.get("model") or "gemini-2.5-pro"
         self.BASE_URL = cfg.get("base_url") or f"https://generativelanguage.googleapis.com/v1beta/models/{self.MODEL}:generateContent"
         self.max_tokens = int(cfg.get("max_tokens", 600000))
